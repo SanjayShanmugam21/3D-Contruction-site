@@ -1,0 +1,240 @@
+/* ==========================================================================
+   Hero Overlay (Floating Directly Over Pinned 3D Blueprint Canvas)
+   ========================================================================== */
+
+.hero-overlay {
+  position: absolute;
+  inset: 0;
+  z-index: 6;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+  align-items: center;
+  padding: calc(var(--nav-height) + 1.75rem) 2rem 1.75rem;
+  will-change: opacity, transform;
+}
+
+.hero-overlay__scrim {
+  position: absolute;
+  inset: 0;
+  background:
+    radial-gradient(circle at 50% 44%, rgba(6, 11, 20, 0.45) 0%, rgba(6, 11, 20, 0.72) 68%, rgba(6, 11, 20, 0.88) 100%),
+    linear-gradient(180deg, rgba(6, 11, 20, 0.65) 0%, rgba(6, 11, 20, 0.3) 50%, rgba(6, 11, 20, 0.8) 100%);
+  pointer-events: none;
+}
+
+.hero-overlay__container {
+  position: relative;
+  z-index: 2;
+  max-width: var(--container-max);
+  width: 100%;
+  margin: auto;
+  padding: 0.75rem 0;
+}
+
+.hero__content {
+  max-width: 820px;
+  margin: 0 auto;
+  text-align: center;
+}
+
+.hero__eyebrow {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.65rem;
+  padding: 0.45rem 1.05rem;
+  border-radius: var(--radius-pill);
+  border: 1px solid var(--gold-border);
+  background: rgba(11, 18, 32, 0.65);
+  backdrop-filter: blur(12px);
+  font-family: var(--font-mono);
+  font-size: 0.7rem;
+  letter-spacing: 0.16em;
+  text-transform: uppercase;
+  color: var(--gold-light);
+  margin-bottom: 1.4rem;
+}
+
+.hero__eyebrow-dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background-color: var(--gold);
+  box-shadow: 0 0 12px var(--gold);
+}
+
+.hero__title {
+  font-family: var(--font-display);
+  font-size: clamp(2.8rem, 6.2vw, 5.4rem);
+  font-weight: 400;
+  line-height: 1.02;
+  letter-spacing: -0.01em;
+  color: var(--text-primary);
+  margin-bottom: 1.15rem;
+}
+
+.hero__title-accent {
+  display: block;
+  font-style: italic;
+  color: var(--gold-light);
+}
+
+.hero__description {
+  max-width: 600px;
+  margin: 0 auto 1.9rem;
+  font-size: clamp(0.96rem, 1.25vw, 1.08rem);
+  font-weight: 300;
+  line-height: 1.65;
+  color: var(--text-secondary);
+}
+
+.hero__actions {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: center;
+  gap: 1rem;
+  margin-bottom: 2.25rem;
+}
+
+.hero__meta {
+  display: inline-flex;
+  align-items: center;
+  gap: 2.2rem;
+  padding: 1.15rem 2.25rem;
+  border-radius: var(--radius-lg);
+  background: rgba(10, 17, 30, 0.56);
+  border: 1px solid var(--border-subtle);
+  backdrop-filter: blur(16px);
+}
+
+.hero__meta-item {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.2rem;
+}
+
+.hero__meta-value {
+  font-family: var(--font-display);
+  font-size: 1.65rem;
+  font-weight: 500;
+  line-height: 1;
+  color: var(--text-primary);
+}
+
+.hero__meta-label {
+  font-family: var(--font-mono);
+  font-size: 0.65rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--text-muted);
+}
+
+.hero__meta-divider {
+  width: 1px;
+  height: 32px;
+  background: var(--border-subtle);
+}
+
+/* Scroll Indicator (flows cleanly below KPIs with zero overlap) */
+.hero__scroll-wrap {
+  position: relative;
+  z-index: 3;
+  margin-top: 1rem;
+  flex-shrink: 0;
+}
+
+.scroll-indicator {
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 0.45rem;
+  color: var(--text-secondary);
+  transition: color 0.3s ease;
+}
+
+.scroll-indicator:hover {
+  color: var(--gold-light);
+}
+
+.scroll-indicator__label {
+  font-family: var(--font-mono);
+  font-size: 0.64rem;
+  letter-spacing: 0.22em;
+  text-transform: uppercase;
+}
+
+.scroll-indicator__track {
+  position: relative;
+  width: 1px;
+  height: 34px;
+  background: rgba(255, 255, 255, 0.16);
+  overflow: hidden;
+}
+
+.scroll-indicator__pulse {
+  position: absolute;
+  top: -12px;
+  left: 0;
+  width: 1px;
+  height: 14px;
+  background: linear-gradient(180deg, transparent, var(--gold-light));
+  animation: scrollPulse 2s ease-in-out infinite;
+}
+
+.scroll-indicator__chevron {
+  opacity: 0.7;
+  animation: chevronFloat 2s ease-in-out infinite;
+}
+
+@keyframes scrollPulse {
+  0% {
+    transform: translateY(0);
+    opacity: 0;
+  }
+  30% {
+    opacity: 1;
+  }
+  100% {
+    transform: translateY(48px);
+    opacity: 0;
+  }
+}
+
+@keyframes chevronFloat {
+  0%,
+  100% {
+    transform: translateY(0);
+  }
+  50% {
+    transform: translateY(4px);
+  }
+}
+
+@media (max-width: 640px) {
+  .hero-overlay {
+    padding: calc(var(--nav-height) + 1rem) 1.25rem 1.25rem;
+  }
+
+  .hero__meta {
+    gap: 1.25rem;
+    padding: 1rem 1.35rem;
+    width: 100%;
+    justify-content: space-around;
+  }
+
+  .hero__meta-value {
+    font-size: 1.35rem;
+  }
+
+  .hero__actions {
+    flex-direction: column;
+    width: 100%;
+  }
+
+  .hero__actions .btn {
+    width: 100%;
+    max-width: 300px;
+  }
+}
